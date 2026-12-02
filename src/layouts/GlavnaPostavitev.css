@@ -1,0 +1,28 @@
+/* Noga je vedno na dnu zaslona, tudi če je vsebine malo. */
+.postavitev {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.postavitev__vsebina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-m);
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--razmik-l) var(--razmik-m);
+}
+
+/* Main dobi fokus prek skip linka – okvir tu ni potreben. */
+.postavitev__vsebina:focus {
+  outline: none;
+}
+
+@media (min-width: 768px) {
+  .postavitev__vsebina {
+    padding: var(--razmik-xl) var(--razmik-l);
+  }
+}

@@ -1,0 +1,95 @@
+/* Hamburger gumb – viden samo na telefonu */
+.navigacija__gumb {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--razmik-xs);
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: var(--razmik-s);
+  border: 2px solid var(--barva-rob);
+  border-radius: var(--zaobljenost);
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color var(--trajanje-prehoda);
+}
+
+.navigacija__gumb:hover,
+.navigacija__gumb:focus-visible {
+  border-color: var(--barva-primarna);
+}
+
+.navigacija__crta {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--barva-besedilo);
+}
+
+/* Na telefonu je seznam povezav skrit, dokler meni ni odprt. */
+.navigacija__seznam {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  flex-direction: column;
+  gap: var(--razmik-xs);
+  padding: var(--razmik-s) var(--razmik-m) var(--razmik-m);
+  border-bottom: 1px solid var(--barva-rob);
+  background-color: var(--barva-ozadje-kartice);
+  box-shadow: var(--senca);
+  list-style: none;
+}
+
+.navigacija__seznam--odprt {
+  display: flex;
+}
+
+.navigacija__povezava {
+  display: block;
+  padding: var(--razmik-s) var(--razmik-m);
+  border-bottom: 2px solid transparent;
+  border-radius: var(--zaobljenost);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  transition:
+    color var(--trajanje-prehoda),
+    background-color var(--trajanje-prehoda),
+    border-color var(--trajanje-prehoda);
+}
+
+.navigacija__povezava:hover,
+.navigacija__povezava:focus-visible {
+  background-color: var(--barva-ozadje);
+  color: var(--barva-primarna-hover);
+}
+
+/* Aktivna povezava – razred "active" doda NavLink */
+.navigacija__povezava.active {
+  border-bottom-color: var(--barva-primarna);
+  color: var(--barva-primarna-hover);
+  font-weight: 600;
+}
+
+/* Od 768px naprej je meni vedno viden, gumb pa skrit. */
+@media (min-width: 768px) {
+  .navigacija__gumb {
+    display: none;
+  }
+
+  .navigacija__seznam {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .navigacija__povezava {
+    border-radius: var(--zaobljenost) var(--zaobljenost) 0 0;
+  }
+}

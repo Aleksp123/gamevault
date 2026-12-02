@@ -1,0 +1,54 @@
+.glava {
+  position: relative;
+  border-bottom: 1px solid var(--barva-rob);
+  background-color: var(--barva-ozadje-kartice);
+}
+
+.glava__vrstica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--razmik-s) var(--razmik-m);
+}
+
+.glava__logotip {
+  font-family: var(--pisava-naslovi);
+  font-size: var(--velikost-pisave-h2);
+  font-weight: 700;
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  transition: color var(--trajanje-prehoda);
+}
+
+.glava__logotip:hover,
+.glava__logotip:focus-visible {
+  color: var(--barva-primarna-hover);
+}
+
+/* Skip link je skrit nad zaslonom in se prikaže, ko dobi fokus. */
+.glava__preskok {
+  position: absolute;
+  top: var(--razmik-s);
+  left: var(--razmik-s);
+  z-index: 20;
+  padding: var(--razmik-s) var(--razmik-m);
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-primarna);
+  color: var(--barva-na-primarni);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--trajanje-prehoda);
+}
+
+.glava__preskok:focus {
+  transform: translateY(0);
+  color: var(--barva-na-primarni);
+}
+
+@media (min-width: 768px) {
+  .glava__vrstica {
+    padding: var(--razmik-m) var(--razmik-l);
+  }
+}

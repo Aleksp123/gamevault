@@ -73,7 +73,6 @@ select {
 
 /* Osnovni elementi */
 body {
-  padding: var(--razmik-m);
   font-family: var(--pisava-besedilo);
   font-size: var(--velikost-pisave-osnovna);
   line-height: 1.5;
