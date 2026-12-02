@@ -4,12 +4,15 @@
 }
 
 .seznam-iger__stevilo {
+  font-family: var(--pisava-besedilo);
+  font-size: var(--velikost-pisave-osnovna);
+  font-weight: 400;
   color: var(--barva-besedilo-sekundarno);
 }
 
 .seznam-iger__prazno {
   padding: var(--razmik-xl) var(--razmik-m);
-  border: 2px dashed var(--barva-rob);
+  border: var(--rob) dashed var(--barva-rob);
   border-radius: var(--zaobljenost-velika);
   text-align: center;
 }

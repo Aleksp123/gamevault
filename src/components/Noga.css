@@ -1,6 +1,6 @@
 .noga {
   padding: var(--razmik-l) var(--razmik-m);
-  border-top: 1px solid var(--barva-rob);
+  border-top: var(--rob-tanek) solid var(--barva-rob);
   background-color: var(--barva-ozadje-kartice);
   text-align: center;
 }

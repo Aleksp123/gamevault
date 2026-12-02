@@ -5,11 +5,13 @@
   /* Barve */
   --barva-ozadje: #0f1117;
   --barva-ozadje-kartice: #1a1d29;
-  --barva-rob: #2c3142;
+  --barva-rob: #2c3142; /* okrasne črte (kartice, glava, noga) */
+  --barva-rob-polja: #6b7390; /* obroba vnosnih polj – kontrast vsaj 3:1 */
   --barva-besedilo: #e8eaf0;
   --barva-besedilo-sekundarno: #9aa1b5;
-  --barva-primarna: #7c5cff;
-  --barva-primarna-hover: #9b82ff;
+  --barva-primarna: #6d4aff; /* bel tekst na njej ima kontrast 5,15:1 */
+  --barva-primarna-aktivna: #5a35f0; /* ozadje primarnega gumba ob hover/focus */
+  --barva-primarna-hover: #9b82ff; /* svetlejša – za besedilo na temnem ozadju */
   --barva-primarna-temna: #3b2a8c;
   --barva-na-primarni: #ffffff;
   --barva-napaka: #ff5c7a;
@@ -32,7 +34,15 @@
   --razmik-l: 1.5rem;
   --razmik-xl: 2.5rem;
 
-  /* Ostalo */
+  /* Velikosti */
+  --sirina-vsebine: 64rem;
+  --sirina-obrazca: 37.5rem; /* ~600px */
+  --velikost-dotika: 2.75rem; /* 44px – najmanjša velikost za prst */
+
+  /* Robovi in ostalo */
+  --rob-tanek: 1px;
+  --rob: 2px;
+  --rob-debel: 4px;
   --zaobljenost: 0.5rem;
   --zaobljenost-velika: 1rem;
   --senca: 0 4px 16px rgba(0, 0, 0, 0.4);
@@ -101,7 +111,8 @@ a {
   transition: color var(--trajanje-prehoda);
 }
 
-a:hover {
+a:hover,
+a:focus-visible {
   color: var(--barva-besedilo);
 }
 
@@ -127,7 +138,7 @@ a:hover {
   flex-direction: column;
   gap: var(--razmik-m);
   width: 100%;
-  max-width: 37.5rem;
+  max-width: var(--sirina-obrazca);
   margin: 0 auto;
 }
 
@@ -145,6 +156,6 @@ a:hover {
 
 /* Vidno stanje fokusa za vse interaktivne elemente (tipkovnica) */
 :focus-visible {
-  outline: 3px solid var(--barva-fokus);
-  outline-offset: 2px;
+  outline: var(--rob-debel) solid var(--barva-fokus);
+  outline-offset: var(--rob);
 }

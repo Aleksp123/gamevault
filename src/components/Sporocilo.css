@@ -1,6 +1,6 @@
 .sporocilo {
   padding: var(--razmik-m);
-  border-left: 4px solid;
+  border-left: var(--rob-debel) solid;
   border-radius: var(--zaobljenost);
   background-color: var(--barva-ozadje-kartice);
 }

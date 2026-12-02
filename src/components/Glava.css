@@ -1,6 +1,6 @@
 .glava {
   position: relative;
-  border-bottom: 1px solid var(--barva-rob);
+  border-bottom: var(--rob-tanek) solid var(--barva-rob);
   background-color: var(--barva-ozadje-kartice);
 }
 
@@ -8,12 +8,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 64rem;
+  max-width: var(--sirina-vsebine);
   margin: 0 auto;
   padding: var(--razmik-s) var(--razmik-m);
 }
 
 .glava__logotip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--velikost-dotika);
   font-family: var(--pisava-naslovi);
   font-size: var(--velikost-pisave-h2);
   font-weight: 700;
@@ -33,17 +36,24 @@
   top: var(--razmik-s);
   left: var(--razmik-s);
   z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--velikost-dotika);
   padding: var(--razmik-s) var(--razmik-m);
   border-radius: var(--zaobljenost);
   background-color: var(--barva-primarna);
   color: var(--barva-na-primarni);
   font-weight: 600;
   transform: translateY(-200%);
-  transition: transform var(--trajanje-prehoda);
+  transition:
+    transform var(--trajanje-prehoda),
+    background-color var(--trajanje-prehoda);
 }
 
-.glava__preskok:focus {
+.glava__preskok:focus,
+.glava__preskok:hover {
   transform: translateY(0);
+  background-color: var(--barva-primarna-aktivna);
   color: var(--barva-na-primarni);
 }
 

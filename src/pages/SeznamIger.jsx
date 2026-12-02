@@ -28,10 +28,11 @@ function SeznamIger() {
         <FilterZanra zanri={zanri} izbran={izbranZanr} onSpremeni={setIzbranZanr} />
       </div>
 
-      {/* aria-live: bralnik zaslona prebere novo število, ko se spremeni */}
-      <p className="seznam-iger__stevilo" aria-live="polite">
+      {/* h2 je naslov rezultatov (naslovi kartic so h3).
+          aria-live: bralnik zaslona prebere novo število, ko se spremeni. */}
+      <h2 className="seznam-iger__stevilo" aria-live="polite">
         Najdenih iger: {najdeneIgre.length}
-      </p>
+      </h2>
 
       {najdeneIgre.length === 0 ? (
         <p className="seznam-iger__prazno">Ni najdenih iger.</p>

@@ -1,7 +1,10 @@
 .gumb {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--velikost-dotika);
   padding: var(--razmik-s) var(--razmik-l);
-  border: 2px solid var(--barva-primarna);
+  border: var(--rob) solid var(--barva-primarna);
   border-radius: var(--zaobljenost);
   font-weight: 600;
   text-align: center;
@@ -18,10 +21,12 @@
   color: var(--barva-na-primarni);
 }
 
+/* Ob hover/focus gumb potemni, da bel tekst ostane dobro berljiv. */
 .gumb--primarni:hover,
 .gumb--primarni:focus-visible {
-  background-color: var(--barva-primarna-hover);
-  border-color: var(--barva-primarna-hover);
+  background-color: var(--barva-primarna-aktivna);
+  border-color: var(--barva-primarna-aktivna);
+  color: var(--barva-na-primarni);
 }
 
 .gumb--sekundarni {

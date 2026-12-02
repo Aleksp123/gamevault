@@ -7,7 +7,7 @@
   flex-direction: column;
   height: 100%;
   overflow: hidden;
-  border: 2px solid var(--barva-rob);
+  border: var(--rob) solid var(--barva-rob);
   border-radius: var(--zaobljenost-velika);
   background-color: var(--barva-ozadje-kartice);
   color: var(--barva-besedilo);
@@ -20,7 +20,7 @@
 
 .kartica-igre__povezava:hover,
 .kartica-igre__povezava:focus-visible {
-  transform: translateY(-4px);
+  transform: translateY(calc(var(--razmik-xs) * -1));
   border-color: var(--barva-primarna);
   box-shadow: var(--senca);
   color: var(--barva-besedilo);

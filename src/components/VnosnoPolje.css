@@ -9,8 +9,9 @@
 }
 
 .vnosno-polje__vnos {
+  min-height: var(--velikost-dotika);
   padding: var(--razmik-s) var(--razmik-m);
-  border: 2px solid var(--barva-rob);
+  border: var(--rob) solid var(--barva-rob-polja);
   border-radius: var(--zaobljenost);
   background-color: var(--barva-ozadje);
   color: var(--barva-besedilo);

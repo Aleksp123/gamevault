@@ -1,9 +1,9 @@
 .obrazec-igre__platforme {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--razmik-s) var(--razmik-l);
-  padding: var(--razmik-m);
-  border: 2px solid var(--barva-rob);
+  gap: 0 var(--razmik-l);
+  padding: var(--razmik-s) var(--razmik-m);
+  border: var(--rob) solid var(--barva-rob-polja);
   border-radius: var(--zaobljenost);
 }
 
@@ -12,16 +12,23 @@
   font-weight: 600;
 }
 
+/* Celotna oznaka je klikljiva in visoka vsaj 44px (za prst). */
 .obrazec-igre__izbira {
   display: flex;
   align-items: center;
   gap: var(--razmik-s);
+  min-height: var(--velikost-dotika);
   cursor: pointer;
+  transition: color var(--trajanje-prehoda);
+}
+
+.obrazec-igre__izbira:hover {
+  color: var(--barva-primarna-hover);
 }
 
 .obrazec-igre__izbira input {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: var(--razmik-l);
+  height: var(--razmik-l);
   accent-color: var(--barva-primarna);
   cursor: pointer;
 }

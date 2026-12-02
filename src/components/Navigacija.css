@@ -4,10 +4,10 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--razmik-xs);
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--velikost-dotika);
+  height: var(--velikost-dotika);
   padding: var(--razmik-s);
-  border: 2px solid var(--barva-rob);
+  border: var(--rob) solid var(--barva-rob-polja);
   border-radius: var(--zaobljenost);
   background-color: transparent;
   cursor: pointer;
@@ -21,8 +21,8 @@
 
 .navigacija__crta {
   display: block;
-  height: 3px;
-  border-radius: 2px;
+  height: var(--rob);
+  border-radius: var(--rob);
   background-color: var(--barva-besedilo);
 }
 
@@ -37,7 +37,7 @@
   flex-direction: column;
   gap: var(--razmik-xs);
   padding: var(--razmik-s) var(--razmik-m) var(--razmik-m);
-  border-bottom: 1px solid var(--barva-rob);
+  border-bottom: var(--rob-tanek) solid var(--barva-rob);
   background-color: var(--barva-ozadje-kartice);
   box-shadow: var(--senca);
   list-style: none;
@@ -48,9 +48,11 @@
 }
 
 .navigacija__povezava {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: var(--velikost-dotika);
   padding: var(--razmik-s) var(--razmik-m);
-  border-bottom: 2px solid transparent;
+  border-bottom: var(--rob) solid transparent;
   border-radius: var(--zaobljenost);
   color: var(--barva-besedilo);
   text-decoration: none;

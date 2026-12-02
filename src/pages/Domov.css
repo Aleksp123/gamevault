@@ -14,9 +14,11 @@
 }
 
 .domov__zanr {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--velikost-dotika);
   padding: var(--razmik-s) var(--razmik-m);
-  border: 2px solid var(--barva-primarna);
+  border: var(--rob) solid var(--barva-primarna);
   border-radius: var(--zaobljenost-velika);
   color: var(--barva-besedilo);
   font-weight: 600;

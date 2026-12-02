@@ -17,7 +17,7 @@ function KarticaIgre({ igra }) {
           height="360"
         />
         <div className="kartica-igre__vsebina">
-          <h2 className="kartica-igre__naziv">{igra.naziv}</h2>
+          <h3 className="kartica-igre__naziv">{igra.naziv}</h3>
           <Znacka besedilo={igra.zanr} />
           <div className="kartica-igre__noga">
             <Ocena vrednost={igra.ocena} />

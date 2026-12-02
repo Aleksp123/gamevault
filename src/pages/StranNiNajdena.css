@@ -10,20 +10,3 @@
 .ni-najdena__naslov {
   color: var(--barva-napaka);
 }
-
-/* Povezava, ki je videti kot primarni gumb */
-.ni-najdena__povezava {
-  padding: var(--razmik-s) var(--razmik-l);
-  border-radius: var(--zaobljenost);
-  background-color: var(--barva-primarna);
-  color: var(--barva-na-primarni);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--trajanje-prehoda);
-}
-
-.ni-najdena__povezava:hover,
-.ni-najdena__povezava:focus-visible {
-  background-color: var(--barva-primarna-hover);
-  color: var(--barva-na-primarni);
-}
