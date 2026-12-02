@@ -1,0 +1,17 @@
+/* Globalni stili. Barve, pisave in razmiki so definirani kot CSS spremenljivke. */
+:root {
+  --barva-ozadje: #ffffff;
+  --barva-besedilo: #1a1a1a;
+
+  --pisava-osnovna: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --razmik-m: 1rem;
+}
+
+body {
+  margin: 0;
+  padding: var(--razmik-m);
+  font-family: var(--pisava-osnovna);
+  color: var(--barva-besedilo);
+  background-color: var(--barva-ozadje);
+}
