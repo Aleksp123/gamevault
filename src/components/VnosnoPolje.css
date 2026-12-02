@@ -17,6 +17,10 @@
   transition: border-color var(--trajanje-prehoda);
 }
 
+textarea.vnosno-polje__vnos {
+  resize: vertical;
+}
+
 .vnosno-polje__vnos::placeholder {
   color: var(--barva-besedilo-sekundarno);
 }

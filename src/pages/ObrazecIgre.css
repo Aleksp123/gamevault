@@ -1,0 +1,27 @@
+.obrazec-igre__platforme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s) var(--razmik-l);
+  padding: var(--razmik-m);
+  border: 2px solid var(--barva-rob);
+  border-radius: var(--zaobljenost);
+}
+
+.obrazec-igre__legenda {
+  padding: 0 var(--razmik-xs);
+  font-weight: 600;
+}
+
+.obrazec-igre__izbira {
+  display: flex;
+  align-items: center;
+  gap: var(--razmik-s);
+  cursor: pointer;
+}
+
+.obrazec-igre__izbira input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--barva-primarna);
+  cursor: pointer;
+}

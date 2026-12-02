@@ -14,26 +14,14 @@
   text-align: center;
 }
 
-/* Mreža kartic: mobile-first 1 stolpec */
-.seznam-iger__mreza {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--razmik-l);
-  padding: 0;
-  list-style: none;
-}
-
 @media (min-width: 768px) {
   .seznam-iger__filtri {
     grid-template-columns: 2fr 1fr;
     gap: var(--razmik-m);
   }
-
-  .seznam-iger__mreza {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
+/* Osnovna mreža (.mreza-iger) je v index.css, tu dodamo 3 stolpce. */
 @media (min-width: 1280px) {
   .seznam-iger__mreza {
     grid-template-columns: repeat(3, 1fr);

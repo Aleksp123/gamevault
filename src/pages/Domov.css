@@ -1,0 +1,33 @@
+/* Osnovna mreža (.mreza-iger) je v index.css, tu dodamo 4 stolpce. */
+@media (min-width: 1280px) {
+  .domov__mreza {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.domov__zanri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s);
+  padding: 0;
+  list-style: none;
+}
+
+.domov__zanr {
+  display: inline-block;
+  padding: var(--razmik-s) var(--razmik-m);
+  border: 2px solid var(--barva-primarna);
+  border-radius: var(--zaobljenost-velika);
+  color: var(--barva-besedilo);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--trajanje-prehoda),
+    color var(--trajanje-prehoda);
+}
+
+.domov__zanr:hover,
+.domov__zanr:focus-visible {
+  background-color: var(--barva-primarna);
+  color: var(--barva-na-primarni);
+}

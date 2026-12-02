@@ -1,0 +1,35 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--razmik-m);
+  padding: var(--razmik-xl) var(--razmik-l);
+  border-radius: var(--zaobljenost-velika);
+  background: linear-gradient(135deg, var(--barva-primarna-temna), var(--barva-ozadje-kartice));
+  box-shadow: var(--senca);
+}
+
+.hero__naslov {
+  max-width: 20ch;
+}
+
+.hero__podnaslov {
+  max-width: 45ch;
+  color: var(--barva-besedilo);
+}
+
+.hero__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: var(--razmik-xl) calc(var(--razmik-xl) * 1.5);
+  }
+
+  .hero__naslov {
+    font-size: calc(var(--velikost-pisave-h1) * 1.3);
+  }
+}

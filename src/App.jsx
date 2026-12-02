@@ -16,9 +16,11 @@ function App() {
       <Route element={<GlavnaPostavitev />}>
         <Route path="/" element={<Domov />} />
         <Route path="/igre" element={<SeznamIger />} />
-        <Route path="/igre/nova" element={<ObrazecIgre />} />
+        {/* Različna key povesta Reactu, da sta to dva različna obrazca – ob prehodu
+            z urejanja na dodajanje se stanje obrazca ponastavi. */}
+        <Route path="/igre/nova" element={<ObrazecIgre key="nova" />} />
         <Route path="/igre/:id" element={<PodrobnostiIgre />} />
-        <Route path="/igre/:id/uredi" element={<ObrazecIgre />} />
+        <Route path="/igre/:id/uredi" element={<ObrazecIgre key="uredi" />} />
         <Route path="/prijava" element={<Prijava />} />
         <Route path="/registracija" element={<Registracija />} />
         <Route path="*" element={<StranNiNajdena />} />

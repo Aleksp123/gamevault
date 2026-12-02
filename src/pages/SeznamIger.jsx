@@ -36,7 +36,7 @@ function SeznamIger() {
       {najdeneIgre.length === 0 ? (
         <p className="seznam-iger__prazno">Ni najdenih iger.</p>
       ) : (
-        <ul className="seznam-iger__mreza">
+        <ul className="mreza-iger seznam-iger__mreza">
           {najdeneIgre.map((igra) => (
             <li key={igra.id}>
               <KarticaIgre igra={igra} />
