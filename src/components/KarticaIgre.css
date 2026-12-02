@@ -1,0 +1,54 @@
+.kartica-igre {
+  height: 100%;
+}
+
+.kartica-igre__povezava {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-ozadje-kartice);
+  color: var(--barva-besedilo);
+  text-decoration: none;
+  transition:
+    transform var(--trajanje-prehoda),
+    border-color var(--trajanje-prehoda),
+    box-shadow var(--trajanje-prehoda);
+}
+
+.kartica-igre__povezava:hover,
+.kartica-igre__povezava:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--barva-primarna);
+  box-shadow: var(--senca);
+  color: var(--barva-besedilo);
+}
+
+.kartica-igre__slika {
+  width: 100%;
+  height: auto;
+}
+
+.kartica-igre__vsebina {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--razmik-s);
+  flex: 1;
+  padding: var(--razmik-m);
+}
+
+.kartica-igre__naziv {
+  font-size: var(--velikost-pisave-osnovna);
+}
+
+/* Ocena in cena sta vedno na dnu kartice. */
+.kartica-igre__noga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}

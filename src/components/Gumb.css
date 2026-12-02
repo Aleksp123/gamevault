@@ -4,6 +4,8 @@
   border: 2px solid var(--barva-primarna);
   border-radius: var(--zaobljenost);
   font-weight: 600;
+  text-align: center;
+  text-decoration: none; /* za GumbPovezava, ki je <a> */
   cursor: pointer;
   transition:
     background-color var(--trajanje-prehoda),

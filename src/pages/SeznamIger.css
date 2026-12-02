@@ -1,0 +1,41 @@
+.seznam-iger__filtri {
+  display: grid;
+  gap: var(--razmik-s);
+}
+
+.seznam-iger__stevilo {
+  color: var(--barva-besedilo-sekundarno);
+}
+
+.seznam-iger__prazno {
+  padding: var(--razmik-xl) var(--razmik-m);
+  border: 2px dashed var(--barva-rob);
+  border-radius: var(--zaobljenost-velika);
+  text-align: center;
+}
+
+/* Mreža kartic: mobile-first 1 stolpec */
+.seznam-iger__mreza {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-l);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .seznam-iger__filtri {
+    grid-template-columns: 2fr 1fr;
+    gap: var(--razmik-m);
+  }
+
+  .seznam-iger__mreza {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .seznam-iger__mreza {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

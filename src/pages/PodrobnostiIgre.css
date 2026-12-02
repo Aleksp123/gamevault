@@ -1,0 +1,56 @@
+/* Mobile-first: slika nad besedilom */
+.podrobnosti {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--razmik-l);
+}
+
+.podrobnosti__slika {
+  width: 100%;
+  height: auto;
+  border-radius: var(--zaobljenost-velika);
+  box-shadow: var(--senca);
+}
+
+.podrobnosti__besedilo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--razmik-m);
+}
+
+.podrobnosti__znacke {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s);
+  padding: 0;
+  list-style: none;
+}
+
+.podrobnosti__podatki {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--razmik-xs) var(--razmik-m);
+}
+
+.podrobnosti__podatki dt {
+  color: var(--barva-besedilo-sekundarno);
+}
+
+.podrobnosti__podatki dd {
+  margin: 0;
+}
+
+.podrobnosti__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s);
+}
+
+/* Od 768px: slika levo, besedilo desno */
+@media (min-width: 768px) {
+  .podrobnosti {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
