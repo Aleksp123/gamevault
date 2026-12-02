@@ -1,0 +1,8 @@
+.znacka {
+  display: inline-block;
+  padding: var(--razmik-xs) var(--razmik-s);
+  border: 1px solid var(--barva-primarna);
+  border-radius: var(--zaobljenost-velika);
+  font-size: var(--velikost-pisave-mala);
+  color: var(--barva-primarna-hover);
+}

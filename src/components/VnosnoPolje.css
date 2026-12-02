@@ -1,0 +1,38 @@
+.vnosno-polje {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-xs);
+}
+
+.vnosno-polje__oznaka {
+  font-weight: 600;
+}
+
+.vnosno-polje__vnos {
+  padding: var(--razmik-s) var(--razmik-m);
+  border: 2px solid var(--barva-rob);
+  border-radius: var(--zaobljenost);
+  background-color: var(--barva-ozadje);
+  color: var(--barva-besedilo);
+  transition: border-color var(--trajanje-prehoda);
+}
+
+.vnosno-polje__vnos::placeholder {
+  color: var(--barva-besedilo-sekundarno);
+}
+
+.vnosno-polje__vnos:hover,
+.vnosno-polje__vnos:focus-visible {
+  border-color: var(--barva-primarna);
+}
+
+.vnosno-polje__vnos--napaka {
+  border-color: var(--barva-napaka);
+}
+
+/* Prostor za napako je vedno rezerviran, da se postavitev ne premika. */
+.vnosno-polje__napaka {
+  min-height: 1.5em;
+  font-size: var(--velikost-pisave-mala);
+  color: var(--barva-napaka);
+}

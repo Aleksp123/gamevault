@@ -1,0 +1,39 @@
+.gumb {
+  display: inline-block;
+  padding: var(--razmik-s) var(--razmik-l);
+  border: 2px solid var(--barva-primarna);
+  border-radius: var(--zaobljenost);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--trajanje-prehoda),
+    border-color var(--trajanje-prehoda),
+    color var(--trajanje-prehoda);
+}
+
+.gumb--primarni {
+  background-color: var(--barva-primarna);
+  color: var(--barva-na-primarni);
+}
+
+.gumb--primarni:hover,
+.gumb--primarni:focus-visible {
+  background-color: var(--barva-primarna-hover);
+  border-color: var(--barva-primarna-hover);
+}
+
+.gumb--sekundarni {
+  background-color: transparent;
+  color: var(--barva-besedilo);
+}
+
+.gumb--sekundarni:hover,
+.gumb--sekundarni:focus-visible {
+  border-color: var(--barva-primarna-hover);
+  color: var(--barva-primarna-hover);
+}
+
+.gumb:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

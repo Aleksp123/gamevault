@@ -1,1 +1,21 @@
-/* Stili za komponento App – zaenkrat prazno. */
+/* Začasni stili za prikaz komponent. */
+.prikaz {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-l);
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.prikaz .sekcija {
+  display: flex;
+  flex-direction: column;
+  gap: var(--razmik-m);
+}
+
+.prikaz__vrstica {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--razmik-s);
+}

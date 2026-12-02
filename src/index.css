@@ -1,17 +1,112 @@
-/* Globalni stili. Barve, pisave in razmiki so definirani kot CSS spremenljivke. */
+/* Globalni slog aplikacije GameVault – temna "gaming" tema.
+   Vse barve, pisave in razmiki so definirani kot CSS spremenljivke. */
+
 :root {
-  --barva-ozadje: #ffffff;
-  --barva-besedilo: #1a1a1a;
+  /* Barve */
+  --barva-ozadje: #0f1117;
+  --barva-ozadje-kartice: #1a1d29;
+  --barva-rob: #2c3142;
+  --barva-besedilo: #e8eaf0;
+  --barva-besedilo-sekundarno: #9aa1b5;
+  --barva-primarna: #7c5cff;
+  --barva-primarna-hover: #9b82ff;
+  --barva-na-primarni: #ffffff;
+  --barva-napaka: #ff5c7a;
+  --barva-uspeh: #3ddc97;
+  --barva-zvezdica: #ffc94d;
+  --barva-fokus: #5cc8ff;
 
-  --pisava-osnovna: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Pisave */
+  --pisava-naslovi: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --pisava-besedilo: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --velikost-pisave-mala: 0.875rem;
+  --velikost-pisave-osnovna: 1rem;
+  --velikost-pisave-h2: 1.375rem;
+  --velikost-pisave-h1: 1.75rem;
 
+  /* Razmiki */
+  --razmik-xs: 0.25rem;
+  --razmik-s: 0.5rem;
   --razmik-m: 1rem;
+  --razmik-l: 1.5rem;
+  --razmik-xl: 2.5rem;
+
+  /* Ostalo */
+  --zaobljenost: 0.5rem;
+  --zaobljenost-velika: 1rem;
+  --senca: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --trajanje-prehoda: 0.2s;
+
+  color-scheme: dark;
 }
 
-body {
+/* Večji zasloni – večji naslovi */
+@media (min-width: 768px) {
+  :root {
+    --velikost-pisave-h2: 1.625rem;
+    --velikost-pisave-h1: 2.25rem;
+  }
+}
+
+/* Osnovni reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
   margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Osnovni elementi */
+body {
   padding: var(--razmik-m);
-  font-family: var(--pisava-osnovna);
+  font-family: var(--pisava-besedilo);
+  font-size: var(--velikost-pisave-osnovna);
+  line-height: 1.5;
   color: var(--barva-besedilo);
   background-color: var(--barva-ozadje);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--pisava-naslovi);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--velikost-pisave-h1);
+}
+
+h2 {
+  font-size: var(--velikost-pisave-h2);
+}
+
+a {
+  color: var(--barva-primarna-hover);
+  transition: color var(--trajanje-prehoda);
+}
+
+a:hover {
+  color: var(--barva-besedilo);
+}
+
+/* Vidno stanje fokusa za vse interaktivne elemente (tipkovnica) */
+:focus-visible {
+  outline: 3px solid var(--barva-fokus);
+  outline-offset: 2px;
 }

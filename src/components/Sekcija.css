@@ -1,0 +1,16 @@
+.sekcija {
+  padding: var(--razmik-m);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-ozadje-kartice);
+  box-shadow: var(--senca);
+}
+
+.sekcija__naslov {
+  margin-bottom: var(--razmik-m);
+}
+
+@media (min-width: 768px) {
+  .sekcija {
+    padding: var(--razmik-l);
+  }
+}
