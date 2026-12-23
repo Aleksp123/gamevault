@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { igre, zanri } from '../data/igre'
+import { shraniZanr } from '../data/okus'
 import IskalnaVrstica from '../components/IskalnaVrstica'
 import FilterZanra from '../components/FilterZanra'
 import KarticaIgre from '../components/KarticaIgre'
@@ -7,7 +9,21 @@ import './SeznamIger.css'
 
 function SeznamIger() {
   const [iskanje, setIskanje] = useState('')
-  const [izbranZanr, setIzbranZanr] = useState('')
+
+  // Izbrani žanr je zapisan v naslovu, npr. /igre?zanr=RPG.
+  // Tako lahko domača stran s povezavo odpre že filtriran seznam.
+  const [parametri, setParametri] = useSearchParams()
+  const zanrIzNaslova = parametri.get('zanr')
+  const izbranZanr = zanri.includes(zanrIzNaslova) ? zanrIzNaslova : ''
+
+  function spremeniZanr(zanr) {
+    if (zanr === '') {
+      setParametri({})
+    } else {
+      setParametri({ zanr: zanr })
+      shraniZanr(zanr) // za priporočila "Za tvoj okus" na domači strani
+    }
+  }
 
   // Seznam ob vsakem izrisu znova filtriramo iz vseh iger.
   // Igra ostane, če naziv vsebuje iskano besedilo IN se ujema žanr.
@@ -25,7 +41,7 @@ function SeznamIger() {
 
       <div className="seznam-iger__filtri">
         <IskalnaVrstica vrednost={iskanje} onSpremeni={setIskanje} />
-        <FilterZanra zanri={zanri} izbran={izbranZanr} onSpremeni={setIzbranZanr} />
+        <FilterZanra zanri={zanri} izbran={izbranZanr} onSpremeni={spremeniZanr} />
       </div>
 
       {/* h2 je naslov rezultatov (naslovi kartic so h3).

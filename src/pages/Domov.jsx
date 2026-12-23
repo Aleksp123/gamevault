@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { igre, zanri } from '../data/igre'
+import { preberiZanr, shraniZanr } from '../data/okus'
 import Hero from '../components/Hero'
 import Sekcija from '../components/Sekcija'
 import KarticaIgre from '../components/KarticaIgre'
@@ -12,6 +13,14 @@ const najboljeOcenjene = [...igre].sort((a, b) => b.ocena - a.ocena).slice(0, 4)
 const najnovejse = [...igre].sort((a, b) => b.leto - a.leto).slice(0, 4)
 
 function Domov() {
+  // Žanr, ki ga je uporabnik nazadnje izbral ('' = še nobenega).
+  const najljubsiZanr = preberiZanr()
+  // filter vrne nov seznam, zato tu kopija pred sort ni potrebna.
+  const zaTvojOkus = igre
+    .filter((igra) => igra.zanr === najljubsiZanr)
+    .sort((a, b) => b.ocena - a.ocena)
+    .slice(0, 4)
+
   return (
     <>
       <Hero
@@ -23,6 +32,25 @@ function Domov() {
           Dodaj igro
         </GumbPovezava>
       </Hero>
+
+      <Sekcija naslov="Za tvoj okus">
+        {najljubsiZanr === '' ? (
+          <p>
+            <Link to="/igre">Izberi žanr na seznamu iger</Link> in tukaj ti bomo priporočili igre.
+          </p>
+        ) : (
+          <>
+            <p className="domov__opis">Ker te zanima žanr {najljubsiZanr}:</p>
+            <ul className="mreza-iger domov__mreza">
+              {zaTvojOkus.map((igra) => (
+                <li key={igra.id}>
+                  <KarticaIgre igra={igra} />
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Sekcija>
 
       <Sekcija naslov="Najbolje ocenjene">
         <ul className="mreza-iger domov__mreza">
@@ -48,7 +76,11 @@ function Domov() {
         <ul className="domov__zanri">
           {zanri.map((zanr) => (
             <li key={zanr}>
-              <Link className="domov__zanr" to="/igre">
+              <Link
+                className="domov__zanr"
+                to={`/igre?zanr=${encodeURIComponent(zanr)}`}
+                onClick={() => shraniZanr(zanr)}
+              >
                 {zanr}
               </Link>
             </li>

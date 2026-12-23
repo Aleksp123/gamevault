@@ -5,6 +5,11 @@
   }
 }
 
+.domov__opis {
+  margin-bottom: var(--razmik-m);
+  color: var(--barva-besedilo-sekundarno);
+}
+
 .domov__zanri {
   display: flex;
   flex-wrap: wrap;

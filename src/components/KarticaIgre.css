@@ -51,6 +51,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap; /* na ozki kartici gre cena v novo vrstico */
+  gap: var(--razmik-xs) var(--razmik-s);
   width: 100%;
   margin-top: auto;
 }

@@ -17,6 +17,7 @@ Narejeno:
 - seznam vseh iger (15 testnih iger) v odzivni mreži kartic
 - iskanje iger po nazivu (ne loči velikih in malih črk)
 - filter po žanru (Akcija, RPG, Strategija, Šport, Peskovnik)
+- priporočila „Za tvoj okus“ na domači strani glede na nazadnje izbrani žanr (shranjen v `localStorage`)
 - podrobnosti igre z oceno v zvezdicah, žanrom, platformami, ceno, razvijalcem in letom
 - obrazec za dodajanje in urejanje igre z validacijo
 - obrazca za prijavo in registracijo z validacijo
