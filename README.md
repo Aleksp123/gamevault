@@ -14,7 +14,7 @@ Projekt je zaenkrat samo frontend (React). Baze podatkov še ni, zato aplikacija
 Narejeno:
 
 - domača stran z uvodom, najbolje ocenjenimi in najnovejšimi igrami ter seznamom žanrov
-- seznam vseh iger (15 testnih iger) v odzivni mreži kartic
+- seznam vseh iger (50 testnih iger) v odzivni mreži kartic
 - iskanje iger po nazivu (ne loči velikih in malih črk)
 - filter po žanru (Akcija, RPG, Strategija, Šport, Peskovnik)
 - priporočila „Za tvoj okus“ na domači strani glede na nazadnje izbrani žanr (shranjen v `localStorage`)

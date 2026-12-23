@@ -15,6 +15,7 @@ function KarticaIgre({ igra }) {
           alt={`Naslovnica igre ${igra.naziv}`}
           width="640"
           height="360"
+          loading="lazy"
         />
         <div className="kartica-igre__vsebina">
           <h3 className="kartica-igre__naziv">{igra.naziv}</h3>
