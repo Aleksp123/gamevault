@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1f2a36"/>
-      <stop offset="1" stop-color="#d98c1e"/>
-    </linearGradient>
-  </defs>
-  <rect width="640" height="360" fill="url(#g)"/>
-  <rect x="24" y="24" width="592" height="312" rx="16" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-  <g fill="#ffffff" font-family="Trebuchet MS, Segoe UI, sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="middle">
-    <text x="320" y="180" font-size="52">Counter-Strike 2</text>
-  </g>
+<!-- Lastna ilustracija za šolski projekt GameVault (ni uradna naslovnica igre). -->
+<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a63c"/><stop offset="1" stop-color="#fbd99a"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></linearGradient><radialGradient id="s"><stop offset="0" stop-color="#fff3cf" stop-opacity="0.9"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient></defs>
+<rect width="640" height="360" fill="url(#n)"/>
+<circle cx="500" cy="80" r="110" fill="url(#s)" /><circle cx="500" cy="80" r="34" fill="#fff0c2" /><path d="M0 300 V170 H90 V140 H170 V190 H250 V300 Z" fill="#b8793a" /><path d="M400 300 V180 H470 V150 H560 V200 H640 V300 Z" fill="#b8793a" /><path d="M250 300 V120 H400 V300 H365 V215 A40 40 0 0 0 285 215 V300 Z" fill="#d1924c" /><rect x="242" y="108" width="166" height="16" fill="#e3a961" /><rect x="30" y="200" width="22" height="34" fill="#5a3517" rx="11"/><rect x="115" y="175" width="22" height="34" fill="#5a3517" rx="11"/><rect x="200" y="215" width="22" height="34" fill="#5a3517" rx="11"/><rect x="430" y="210" width="22" height="34" fill="#5a3517" rx="11"/><rect x="500" y="180" width="22" height="34" fill="#5a3517" rx="11"/><rect x="590" y="225" width="22" height="34" fill="#5a3517" rx="11"/><rect x="0" y="292" width="640" height="68" fill="#8a5a2b" /><rect x="60" y="232" width="66" height="66" fill="#7a5a34" /><rect x="64" y="236" width="58" height="58" fill="none" stroke="#4d3719" stroke-width="5"/><path d="M68 240 L118 290" fill="none" stroke="#4d3719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="126" y="248" width="50" height="50" fill="#7a5a34" /><rect x="130" y="252" width="42" height="42" fill="none" stroke="#4d3719" stroke-width="5"/><path d="M134 256 L168 290" fill="none" stroke="#4d3719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="505" y="232" width="66" height="66" fill="#7a5a34" /><rect x="509" y="236" width="58" height="58" fill="none" stroke="#4d3719" stroke-width="5"/><path d="M513 240 L563 290" fill="none" stroke="#4d3719" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="325" cy="165" r="78" fill="none" stroke="#fff" stroke-width="5"/><path d="M325 65 V135 M325 195 V265 M225 165 H295 M355 165 H425" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="325" cy="165" r="5" fill="#ff3b30" />
+<rect y="250" width="640" height="110" fill="url(#t)"/>
+<text x="24" y="338" fill="#fff" font-family="Trebuchet MS, Segoe UI, sans-serif" font-size="34" font-weight="700">Counter-Strike 2</text>
 </svg>

@@ -8,6 +8,8 @@
 .podrobnosti__slika {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9; /* vse slike so enako visoke */
+  object-fit: cover;
   border-radius: var(--zaobljenost-velika);
   box-shadow: var(--senca);
 }

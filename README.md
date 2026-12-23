@@ -64,7 +64,7 @@ Ostali ukazi:
 ```
 public/
   favicon.svg        ikona aplikacije
-  igre/              naslovnice iger (lastne SVG slike)
+  igre/              lastne SVG ilustracije iger
 src/
   main.jsx           vstopna točka, BrowserRouter
   App.jsx            določitev poti (Routes)
@@ -84,3 +84,7 @@ Komponente: `Cena`, `FilterZanra`, `Glava`, `Gumb`, `GumbPovezava`, `Hero`, `Isk
 - [Vite](https://vite.dev/)
 - [React Router](https://reactrouter.com/)
 - CSS (brez knjižnic, mobile-first, CSS spremenljivke)
+
+## Slike iger
+
+Slike iger se naložijo z uradnih strežnikov (Steam, Microsoft Store, Blizzard), zato je potrebna internetna povezava. So last svojih založnikov in uporabljene samo za šolski projekt.

@@ -1,5 +1,7 @@
 // Testni podatki. Vsak zapis ima enaka polja, kot jih bo imel kasneje v bazi.
-// Cene so v evrih, 0 pomeni brezplačno igro. Naslovnice so v mapi public/igre.
+// Cene so v evrih, 0 pomeni brezplačno igro.
+// Slike so povezave na uradne slike (Steam, Microsoft Store, Blizzard).
+// Avtorske pravice imajo založniki iger.
 
 export const zanri = ['Akcija', 'RPG', 'Strategija', 'Šport', 'Peskovnik']
 
@@ -14,7 +16,7 @@ export const igre = [
     ocena: 4.7,
     razvijalec: 'Mojang Studios',
     leto: 2011,
-    slika: '/igre/minecraft.svg',
+    slika: 'https://store-images.s-microsoft.com/image/apps.415.13510798885735219.53a3b855-fde7-4304-925c-9db1cd1c34a8.b07e27c9-cdb1-4433-982b-7df0888f871c?w=640&h=360',
   },
   {
     id: 2,
@@ -26,7 +28,7 @@ export const igre = [
     ocena: 4.8,
     razvijalec: 'FromSoftware',
     leto: 2022,
-    slika: '/igre/elden-ring.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_616x353.jpg',
   },
   {
     id: 3,
@@ -38,7 +40,7 @@ export const igre = [
     ocena: 4.8,
     razvijalec: 'CD Projekt Red',
     leto: 2015,
-    slika: '/igre/the-witcher-3.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/292030/capsule_616x353.jpg',
   },
   {
     id: 4,
@@ -50,7 +52,7 @@ export const igre = [
     ocena: 4.9,
     razvijalec: 'Larian Studios',
     leto: 2023,
-    slika: '/igre/baldurs-gate-3.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/capsule_616x353.jpg',
   },
   {
     id: 5,
@@ -62,7 +64,7 @@ export const igre = [
     ocena: 4.1,
     razvijalec: 'Valve',
     leto: 2023,
-    slika: '/igre/counter-strike-2.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_616x353.jpg',
   },
   {
     id: 6,
@@ -74,7 +76,7 @@ export const igre = [
     ocena: 4.5,
     razvijalec: 'id Software',
     leto: 2020,
-    slika: '/igre/doom-eternal.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/782330/capsule_616x353.jpg',
   },
   {
     id: 7,
@@ -86,7 +88,7 @@ export const igre = [
     ocena: 4.8,
     razvijalec: 'Supergiant Games',
     leto: 2020,
-    slika: '/igre/hades.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/1145360/capsule_616x353.jpg',
   },
   {
     id: 8,
@@ -98,7 +100,7 @@ export const igre = [
     ocena: 4.4,
     razvijalec: 'Firaxis Games',
     leto: 2016,
-    slika: '/igre/civilization-vi.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/289070/capsule_616x353.jpg',
   },
   {
     id: 9,
@@ -110,7 +112,7 @@ export const igre = [
     ocena: 4.6,
     razvijalec: 'Forgotten Empires',
     leto: 2019,
-    slika: '/igre/age-of-empires-2.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/813780/capsule_616x353.jpg',
   },
   {
     id: 10,
@@ -122,7 +124,7 @@ export const igre = [
     ocena: 4.5,
     razvijalec: 'Blizzard Entertainment',
     leto: 2010,
-    slika: '/igre/starcraft-2.svg',
+    slika: 'https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltbe2068a317e02d9f/6966bac0fb2fd910dbda4a26/og_image.webp',
   },
   {
     id: 11,
@@ -134,7 +136,7 @@ export const igre = [
     ocena: 3.6,
     razvijalec: 'EA Vancouver',
     leto: 2023,
-    slika: '/igre/ea-sports-fc-24.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/2195250/capsule_616x353.jpg',
   },
   {
     id: 12,
@@ -146,7 +148,7 @@ export const igre = [
     ocena: 4.3,
     razvijalec: 'Psyonix',
     leto: 2015,
-    slika: '/igre/rocket-league.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/252950/capsule_616x353.jpg',
   },
   {
     id: 13,
@@ -158,7 +160,7 @@ export const igre = [
     ocena: 3.2,
     razvijalec: 'Visual Concepts',
     leto: 2023,
-    slika: '/igre/nba-2k24.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/2338770/capsule_616x353.jpg',
   },
   {
     id: 14,
@@ -170,7 +172,7 @@ export const igre = [
     ocena: 4.9,
     razvijalec: 'ConcernedApe',
     leto: 2016,
-    slika: '/igre/stardew-valley.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/413150/capsule_616x353.jpg',
   },
   {
     id: 15,
@@ -182,6 +184,6 @@ export const igre = [
     ocena: 4.7,
     razvijalec: 'Re-Logic',
     leto: 2011,
-    slika: '/igre/terraria.svg',
+    slika: 'https://cdn.cloudflare.steamstatic.com/steam/apps/105600/capsule_616x353.jpg',
   },
 ]
