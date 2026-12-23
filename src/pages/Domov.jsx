@@ -1,6 +1,9 @@
+import { useContext } from 'react'
 import { Link } from 'react-router'
 import { igre, zanri } from '../data/igre'
 import { preberiZanr, shraniZanr } from '../data/okus'
+import { PodatkiContext } from '../data/PodatkiContext'
+import { izracunajOceno } from '../data/ocene'
 import Hero from '../components/Hero'
 import Sekcija from '../components/Sekcija'
 import KarticaIgre from '../components/KarticaIgre'
@@ -9,16 +12,23 @@ import './Domov.css'
 
 // sort() spremeni seznam, na katerem ga pokličemo. Zato najprej naredimo
 // kopijo ([...igre]), da originalni seznam iger ostane nespremenjen.
-const najboljeOcenjene = [...igre].sort((a, b) => b.ocena - a.ocena).slice(0, 4)
 const najnovejse = [...igre].sort((a, b) => b.leto - a.leto).slice(0, 4)
 
 function Domov() {
+  const { mnenja } = useContext(PodatkiContext)
+
+  // Ocene so odvisne od mnenj uporabnikov, zato igre razvrstimo ob vsakem izrisu.
+  function primerjajOceni(a, b) {
+    return izracunajOceno(b, mnenja) - izracunajOceno(a, mnenja)
+  }
+  const najboljeOcenjene = [...igre].sort(primerjajOceni).slice(0, 4)
+
   // Žanr, ki ga je uporabnik nazadnje izbral ('' = še nobenega).
   const najljubsiZanr = preberiZanr()
   // filter vrne nov seznam, zato tu kopija pred sort ni potrebna.
   const zaTvojOkus = igre
     .filter((igra) => igra.zanr === najljubsiZanr)
-    .sort((a, b) => b.ocena - a.ocena)
+    .sort(primerjajOceni)
     .slice(0, 4)
 
   return (

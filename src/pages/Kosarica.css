@@ -1,0 +1,47 @@
+.kosarica__seznam {
+  display: grid;
+  gap: var(--razmik-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* Na telefonu: slika in naziv v prvi vrstici, cena in gumb v drugi. */
+.kosarica__igra {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: var(--razmik-s) var(--razmik-m);
+  padding: var(--razmik-m);
+  border-radius: var(--zaobljenost-velika);
+  background-color: var(--barva-ozadje-kartice);
+}
+
+.kosarica__slika {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--zaobljenost);
+}
+
+.kosarica__naziv {
+  font-weight: 600;
+}
+
+.kosarica__gumbi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--razmik-s);
+}
+
+.kosarica__opomba {
+  font-size: var(--velikost-pisave-mala);
+  color: var(--barva-besedilo-sekundarno);
+}
+
+/* Od 768px je vse v eni vrstici. */
+@media (min-width: 768px) {
+  .kosarica__igra {
+    grid-template-columns: 1fr 4fr auto auto;
+  }
+}

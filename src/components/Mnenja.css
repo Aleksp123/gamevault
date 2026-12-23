@@ -1,0 +1,33 @@
+.mnenja__prazno {
+  margin-top: var(--razmik-m);
+  color: var(--barva-besedilo-sekundarno);
+}
+
+.mnenja__seznam {
+  display: grid;
+  gap: var(--razmik-m);
+  margin-top: var(--razmik-l);
+  padding: 0;
+  list-style: none;
+}
+
+.mnenja__mnenje {
+  padding-top: var(--razmik-m);
+  border-top: var(--rob-tanek) solid var(--barva-rob);
+}
+
+.mnenja__avtor {
+  font-size: var(--velikost-pisave-osnovna);
+  overflow-wrap: anywhere;
+}
+
+/* Ohrani nove vrstice, ki jih je vnesel uporabnik, in prelomi dolge besede. */
+.mnenja__besedilo {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mnenja__datum {
+  font-size: var(--velikost-pisave-mala);
+  color: var(--barva-besedilo-sekundarno);
+}

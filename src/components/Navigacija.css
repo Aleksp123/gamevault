@@ -75,6 +75,24 @@
   font-weight: 600;
 }
 
+/* Ime prijavljenega uporabnika; predolgo ime se odreže s tremi pikami. */
+.navigacija__uporabnik {
+  padding: var(--razmik-s) var(--razmik-m);
+  overflow: hidden;
+  font-weight: 600;
+  color: var(--barva-uspeh);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Odjava je gumb, ker ne vodi na drugo stran, videti pa je kot povezava. */
+.navigacija__odjava {
+  width: 100%;
+  border-width: 0 0 var(--rob);
+  background-color: transparent;
+  cursor: pointer;
+}
+
 /* Od 768px naprej je meni vedno viden, gumb pa skrit. */
 @media (min-width: 768px) {
   .navigacija__gumb {
@@ -85,6 +103,7 @@
     display: flex;
     position: static;
     flex-direction: row;
+    align-items: center;
     padding: 0;
     border: none;
     background-color: transparent;
@@ -92,6 +111,22 @@
   }
 
   .navigacija__povezava {
+    padding: var(--razmik-s);
     border-radius: var(--zaobljenost) var(--zaobljenost) 0 0;
+  }
+
+  .navigacija__uporabnik {
+    max-width: 6rem;
+    padding: var(--razmik-s);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navigacija__povezava {
+    padding: var(--razmik-s) var(--razmik-m);
+  }
+
+  .navigacija__uporabnik {
+    max-width: 12rem;
   }
 }

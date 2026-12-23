@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { useContext, useState } from 'react'
+import { Link, Navigate, useLocation } from 'react-router'
+import { PodatkiContext } from '../data/PodatkiContext'
 import VnosnoPolje from '../components/VnosnoPolje'
 import Gumb from '../components/Gumb'
 import Sporocilo from '../components/Sporocilo'
@@ -12,7 +13,7 @@ function preveriPodatke(podatki) {
 
   if (podatki.email.trim() === '') {
     napake.email = 'Vnesi e-poštni naslov.'
-  } else if (!vzorecEposte.test(podatki.email)) {
+  } else if (!vzorecEposte.test(podatki.email.trim())) {
     napake.email = 'Vnesi veljaven e-poštni naslov.'
   }
   if (podatki.geslo === '') {
@@ -23,20 +24,33 @@ function preveriPodatke(podatki) {
 }
 
 function Prijava() {
+  const { uporabnik, prijavi } = useContext(PodatkiContext)
+  const { state } = useLocation()
   const [podatki, setPodatki] = useState({ email: '', geslo: '' })
   const [napake, setNapake] = useState({})
-  const [uspeh, setUspeh] = useState(false)
+  const [neuspeh, setNeuspeh] = useState(false)
+
+  // Prijavljen uporabnik obrazca ne potrebuje. Ko prijava uspe, ga to preusmeri
+  // na stran, s katere je prišel (state.nazaj), sicer na domačo stran.
+  if (uporabnik) {
+    return <Navigate to={state?.nazaj ?? '/'} replace />
+  }
 
   function obSpremembi(e) {
     const { name, value } = e.target
     setPodatki({ ...podatki, [name]: value })
   }
 
-  function obOddaji(e) {
+  async function obOddaji(e) {
     e.preventDefault()
     const noveNapake = preveriPodatke(podatki)
     setNapake(noveNapake)
-    setUspeh(Object.keys(noveNapake).length === 0)
+    setNeuspeh(false)
+
+    if (Object.keys(noveNapake).length === 0) {
+      const uspelo = await prijavi(podatki.email, podatki.geslo)
+      setNeuspeh(!uspelo)
+    }
   }
 
   return (
@@ -69,10 +83,12 @@ function Prijava() {
         </div>
       </form>
 
-      {uspeh && <Sporocilo vrsta="uspeh">Prijava bo delovala po povezavi z bazo.</Sporocilo>}
+      {neuspeh && <Sporocilo vrsta="napaka">E-pošta ali geslo ni pravilno.</Sporocilo>}
 
       <p>
-        Še nimaš računa? <Link to="/registracija">Registriraj se</Link>
+        Še nimaš računa? <Link to="/registracija" state={state}>
+          Registriraj se
+        </Link>
       </p>
     </div>
   )

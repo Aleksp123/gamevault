@@ -1,17 +1,27 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { NavLink } from 'react-router'
+import { PodatkiContext } from '../data/PodatkiContext'
 import './Navigacija.css'
 
-const povezave = [
+const skupnePovezave = [
   { pot: '/', besedilo: 'Domov' },
   { pot: '/igre', besedilo: 'Igre' },
   { pot: '/igre/nova', besedilo: 'Dodaj igro' },
-  { pot: '/prijava', besedilo: 'Prijava' },
 ]
 
 function Navigacija() {
+  const { uporabnik, odjavi } = useContext(PodatkiContext)
   // Ali je meni na telefonu odprt.
   const [odprt, setOdprt] = useState(false)
+
+  // Prijavljen uporabnik vidi košarico in knjižnico, ostali povezavo na prijavo.
+  const povezave = uporabnik
+    ? [
+        ...skupnePovezave,
+        { pot: '/kosarica', besedilo: `Košarica (${uporabnik.kosarica.length})` },
+        { pot: '/knjiznica', besedilo: 'Knjižnica' },
+      ]
+    : [...skupnePovezave, { pot: '/prijava', besedilo: 'Prijava' }]
 
   function preklopiMeni() {
     setOdprt(!odprt)
@@ -19,6 +29,11 @@ function Navigacija() {
 
   function zapriMeni() {
     setOdprt(false)
+  }
+
+  function obOdjavi() {
+    odjavi()
+    zapriMeni()
   }
 
   return (
@@ -49,6 +64,22 @@ function Navigacija() {
             </NavLink>
           </li>
         ))}
+        {uporabnik && (
+          <>
+            <li className="navigacija__uporabnik" title={uporabnik.uporabniskoIme}>
+              {uporabnik.uporabniskoIme}
+            </li>
+            <li>
+              <button
+                className="navigacija__povezava navigacija__odjava"
+                type="button"
+                onClick={obOdjavi}
+              >
+                Odjava
+              </button>
+            </li>
+          </>
+        )}
       </ul>
     </nav>
   )

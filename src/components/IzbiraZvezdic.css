@@ -1,0 +1,46 @@
+.izbira-zvezdic {
+  display: flex;
+  padding: 0;
+  border: none;
+}
+
+.izbira-zvezdic__legenda {
+  padding: 0;
+  font-weight: 600;
+}
+
+.izbira-zvezdic__moznost {
+  position: relative;
+  cursor: pointer;
+}
+
+/* Pravi radio gumb je neviden in leži čez zvezdico. */
+.izbira-zvezdic__vnos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.izbira-zvezdic__zvezdica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--velikost-dotika);
+  height: var(--velikost-dotika);
+  border-radius: var(--zaobljenost);
+  font-size: var(--velikost-pisave-h1);
+  color: var(--barva-rob-polja);
+  transition: color var(--trajanje-prehoda);
+}
+
+.izbira-zvezdic__zvezdica--polna,
+.izbira-zvezdic__moznost:hover .izbira-zvezdic__zvezdica {
+  color: var(--barva-zvezdica);
+}
+
+.izbira-zvezdic__vnos:focus-visible + .izbira-zvezdic__zvezdica {
+  outline: var(--rob-debel) solid var(--barva-fokus);
+}

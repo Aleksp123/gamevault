@@ -1,8 +1,8 @@
-import { useState } from 'react'
-import { Link } from 'react-router'
+import { useContext, useState } from 'react'
+import { Link, Navigate, useLocation } from 'react-router'
+import { PodatkiContext } from '../data/PodatkiContext'
 import VnosnoPolje from '../components/VnosnoPolje'
 import Gumb from '../components/Gumb'
-import Sporocilo from '../components/Sporocilo'
 
 // Preprost preizkus oblike e-pošte: nekaj@nekaj.nekaj (brez presledkov).
 const vzorecEposte = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -12,10 +12,12 @@ function preveriPodatke(podatki) {
 
   if (podatki.uporabniskoIme.trim() === '') {
     napake.uporabniskoIme = 'Vnesi uporabniško ime.'
+  } else if (podatki.uporabniskoIme.trim().length > 20) {
+    napake.uporabniskoIme = 'Uporabniško ime ima lahko največ 20 znakov.'
   }
   if (podatki.email.trim() === '') {
     napake.email = 'Vnesi e-poštni naslov.'
-  } else if (!vzorecEposte.test(podatki.email)) {
+  } else if (!vzorecEposte.test(podatki.email.trim())) {
     napake.email = 'Vnesi veljaven e-poštni naslov.'
   }
   if (podatki.geslo === '') {
@@ -33,6 +35,8 @@ function preveriPodatke(podatki) {
 }
 
 function Registracija() {
+  const { uporabnik, registriraj } = useContext(PodatkiContext)
+  const { state } = useLocation()
   const [podatki, setPodatki] = useState({
     uporabniskoIme: '',
     email: '',
@@ -40,18 +44,29 @@ function Registracija() {
     ponoviGeslo: '',
   })
   const [napake, setNapake] = useState({})
-  const [uspeh, setUspeh] = useState(false)
+
+  // Po uspešni registraciji je uporabnik že prijavljen, zato ga preusmerimo
+  // na stran, s katere je prišel (state.nazaj), sicer na domačo stran.
+  if (uporabnik) {
+    return <Navigate to={state?.nazaj ?? '/'} replace />
+  }
 
   function obSpremembi(e) {
     const { name, value } = e.target
     setPodatki({ ...podatki, [name]: value })
   }
 
-  function obOddaji(e) {
+  async function obOddaji(e) {
     e.preventDefault()
     const noveNapake = preveriPodatke(podatki)
     setNapake(noveNapake)
-    setUspeh(Object.keys(noveNapake).length === 0)
+
+    if (Object.keys(noveNapake).length === 0) {
+      const uspelo = await registriraj(podatki)
+      if (!uspelo) {
+        setNapake({ email: 'Račun s to e-pošto že obstaja.' })
+      }
+    }
   }
 
   return (
@@ -103,10 +118,10 @@ function Registracija() {
         </div>
       </form>
 
-      {uspeh && <Sporocilo vrsta="uspeh">Registracija bo delovala po povezavi z bazo.</Sporocilo>}
-
       <p>
-        Že imaš račun? <Link to="/prijava">Prijavi se</Link>
+        Že imaš račun? <Link to="/prijava" state={state}>
+          Prijavi se
+        </Link>
       </p>
     </div>
   )

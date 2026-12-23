@@ -6,6 +6,8 @@ import PodrobnostiIgre from './pages/PodrobnostiIgre'
 import ObrazecIgre from './pages/ObrazecIgre'
 import Prijava from './pages/Prijava'
 import Registracija from './pages/Registracija'
+import Kosarica from './pages/Kosarica'
+import Knjiznica from './pages/Knjiznica'
 import StranNiNajdena from './pages/StranNiNajdena'
 
 // Vse poti so gnezdene v GlavnaPostavitev, zato imajo vse strani
@@ -23,6 +25,8 @@ function App() {
         <Route path="/igre/:id/uredi" element={<ObrazecIgre key="uredi" />} />
         <Route path="/prijava" element={<Prijava />} />
         <Route path="/registracija" element={<Registracija />} />
+        <Route path="/kosarica" element={<Kosarica />} />
+        <Route path="/knjiznica" element={<Knjiznica />} />
         <Route path="*" element={<StranNiNajdena />} />
       </Route>
     </Routes>

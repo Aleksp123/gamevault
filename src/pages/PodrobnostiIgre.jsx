@@ -1,12 +1,19 @@
+import { useContext } from 'react'
 import { useParams } from 'react-router'
 import { igre } from '../data/igre'
+import { izracunajOceno } from '../data/ocene'
+import { PodatkiContext } from '../data/PodatkiContext'
 import Ocena from '../components/Ocena'
 import Znacka from '../components/Znacka'
 import Cena from '../components/Cena'
 import GumbPovezava from '../components/GumbPovezava'
+import GumbNakupa from '../components/GumbNakupa'
+import Mnenja from '../components/Mnenja'
 import './PodrobnostiIgre.css'
 
 function PodrobnostiIgre() {
+  const { mnenja } = useContext(PodatkiContext)
+
   // useParams vrne dele poti kot NIZE – za /igre/3 je id enak '3', ne 3.
   // V podatkih je id število, zato ga pretvorimo, sicer '3' === 3 ne bi veljalo.
   const { id } = useParams()
@@ -26,51 +33,58 @@ function PodrobnostiIgre() {
   }
 
   return (
-    <article className="podrobnosti">
-      <img
-        className="podrobnosti__slika"
-        src={igra.slika}
-        alt={`Naslovnica igre ${igra.naziv}`}
-        width="640"
-        height="360"
-      />
+    <>
+      <article className="podrobnosti">
+        <img
+          className="podrobnosti__slika"
+          src={igra.slika}
+          alt={`Naslovnica igre ${igra.naziv}`}
+          width="640"
+          height="360"
+        />
 
-      <div className="podrobnosti__besedilo">
-        <h1>{igra.naziv}</h1>
-        <Ocena vrednost={igra.ocena} />
+        <div className="podrobnosti__besedilo">
+          <h1>{igra.naziv}</h1>
+          <Ocena vrednost={izracunajOceno(igra, mnenja)} />
 
-        <ul className="podrobnosti__znacke" aria-label="Žanr in platforme">
-          <li>
-            <Znacka besedilo={igra.zanr} />
-          </li>
-          {igra.platforme.map((platforma) => (
-            <li key={platforma}>
-              <Znacka besedilo={platforma} />
+          <ul className="podrobnosti__znacke" aria-label="Žanr in platforme">
+            <li>
+              <Znacka besedilo={igra.zanr} />
             </li>
-          ))}
-        </ul>
+            {igra.platforme.map((platforma) => (
+              <li key={platforma}>
+                <Znacka besedilo={platforma} />
+              </li>
+            ))}
+          </ul>
 
-        <dl className="podrobnosti__podatki">
-          <dt>Cena</dt>
-          <dd>
-            <Cena vrednost={igra.cena} />
-          </dd>
-          <dt>Razvijalec</dt>
-          <dd>{igra.razvijalec}</dd>
-          <dt>Leto izida</dt>
-          <dd>{igra.leto}</dd>
-        </dl>
+          <dl className="podrobnosti__podatki">
+            <dt>Cena</dt>
+            <dd>
+              <Cena vrednost={igra.cena} />
+            </dd>
+            <dt>Razvijalec</dt>
+            <dd>{igra.razvijalec}</dd>
+            <dt>Leto izida</dt>
+            <dd>{igra.leto}</dd>
+          </dl>
 
-        <p>{igra.opis}</p>
+          <p>{igra.opis}</p>
 
-        <div className="podrobnosti__gumbi">
-          <GumbPovezava to={`/igre/${igra.id}/uredi`}>Uredi igro</GumbPovezava>
-          <GumbPovezava to="/igre" vrsta="sekundarni">
-            Nazaj na seznam
-          </GumbPovezava>
+          <div className="podrobnosti__gumbi">
+            <GumbNakupa igra={igra} />
+            <GumbPovezava to={`/igre/${igra.id}/uredi`} vrsta="sekundarni">
+              Uredi igro
+            </GumbPovezava>
+            <GumbPovezava to="/igre" vrsta="sekundarni">
+              Nazaj na seznam
+            </GumbPovezava>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+
+      <Mnenja idIgre={igra.id} />
+    </>
   )
 }
 
